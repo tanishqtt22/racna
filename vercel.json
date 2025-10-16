@@ -1,0 +1,15 @@
+{
+  "framework": "nextjs",
+  "buildCommand": "npm run build",
+  "devCommand": "npm run dev",
+  "outputDirectory": ".next",
+  "functions": {
+    "app/api/contact/route.ts": {
+      "maxDuration": 10
+    }
+  },
+  "regions": ["bom1"],
+  "env": {
+    "NEXT_PUBLIC_SITE_URL": "https://rotaract-nashik-airport.vercel.app"
+  }
+}
