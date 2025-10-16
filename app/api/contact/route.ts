@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import fs from 'fs'
-import path from 'path'
+import { saveSubmission, getSubmissions, sendNotificationEmail, type ContactSubmission } from '@/lib/database'
 
 export async function POST(request: NextRequest) {
   try {
@@ -17,7 +16,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Create the submission object
-    const submission = {
+    const submission: ContactSubmission = {
       id: Date.now().toString(),
       name,
       email,
@@ -28,40 +27,38 @@ export async function POST(request: NextRequest) {
       status: 'new'
     }
 
-    // Ensure the data directory exists
-    const dataDir = path.join(process.cwd(), 'data')
-    if (!fs.existsSync(dataDir)) {
-      fs.mkdirSync(dataDir, { recursive: true })
+    // Save the submission
+    const saved = await saveSubmission(submission)
+    
+    if (!saved) {
+      return NextResponse.json(
+        { error: 'Failed to save submission' },
+        { status: 500 }
+      )
     }
 
-    // Read existing submissions
-    const submissionsFile = path.join(dataDir, 'contact-submissions.json')
-    let submissions = []
-    
-    if (fs.existsSync(submissionsFile)) {
-      const data = fs.readFileSync(submissionsFile, 'utf8')
-      submissions = JSON.parse(data)
-    }
+    // Log the submission for debugging (visible in Vercel function logs)
+    console.log('New contact form submission:', {
+      id: submission.id,
+      name: submission.name,
+      email: submission.email,
+      timestamp: submission.timestamp
+    })
 
-    // Add new submission
-    submissions.push(submission)
-
-    // Write back to file
-    fs.writeFileSync(submissionsFile, JSON.stringify(submissions, null, 2))
-
-    // Also create a CSV file for easy viewing
-    const csvFile = path.join(dataDir, 'contact-submissions.csv')
-    const csvHeader = 'ID,Name,Email,Phone,Interest,Message,Timestamp,Status\n'
-    const csvRow = `${submission.id},"${submission.name}","${submission.email}","${submission.phone}","${submission.interest}","${submission.message.replace(/"/g, '""')}","${submission.timestamp}","${submission.status}"\n`
-    
-    if (!fs.existsSync(csvFile)) {
-      fs.writeFileSync(csvFile, csvHeader + csvRow)
-    } else {
-      fs.appendFileSync(csvFile, csvRow)
+    // Send email notification (optional)
+    try {
+      await sendNotificationEmail(submission)
+    } catch (emailError) {
+      console.error('Email notification failed:', emailError)
+      // Don't fail the whole request if email fails
     }
 
     return NextResponse.json(
-      { message: 'Submission successful', id: submission.id },
+      { 
+        message: 'Thank you! Your message has been sent successfully. We will contact you soon.',
+        id: submission.id,
+        success: true
+      },
       { status: 200 }
     )
   } catch (error) {
@@ -86,18 +83,14 @@ export async function GET(request: NextRequest) {
       )
     }
 
-    // Read submissions
-    const dataDir = path.join(process.cwd(), 'data')
-    const submissionsFile = path.join(dataDir, 'contact-submissions.json')
+    // Get submissions from database service
+    const submissions = await getSubmissions()
     
-    if (!fs.existsSync(submissionsFile)) {
-      return NextResponse.json({ submissions: [] })
-    }
-
-    const data = fs.readFileSync(submissionsFile, 'utf8')
-    const submissions = JSON.parse(data)
-
-    return NextResponse.json({ submissions })
+    return NextResponse.json({ 
+      submissions,
+      total: submissions.length,
+      note: 'Submissions are stored in memory and will reset on deployment. For production, consider using a persistent database.'
+    })
   } catch (error) {
     console.error('Error retrieving submissions:', error)
     return NextResponse.json(
@@ -106,3 +99,4 @@ export async function GET(request: NextRequest) {
     )
   }
 }
+

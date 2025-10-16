@@ -123,10 +123,17 @@ export default function ContactPage() {
               <h2 className="text-2xl font-bold text-secondary-900 mb-6">Send us a Message</h2>
               
               {submitStatus === 'success' && (
-                <div className="mb-6 p-4 bg-green-100 border border-green-300 rounded-lg flex items-center">
+                <motion.div 
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  className="mb-6 p-4 bg-green-100 border border-green-300 rounded-lg flex items-center"
+                >
                   <CheckCircle className="w-5 h-5 text-green-600 mr-3" />
-                  <p className="text-green-800">Thank you! Your message has been sent successfully. We'll get back to you soon.</p>
-                </div>
+                  <div>
+                    <p className="text-green-800 font-medium">Thank you for contacting us!</p>
+                    <p className="text-green-700 text-sm">Your message has been sent successfully. We'll get back to you within 24 hours.</p>
+                  </div>
+                </motion.div>
               )}
 
               {submitStatus === 'error' && (
