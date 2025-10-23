@@ -7,53 +7,53 @@ import { Mail, Phone, Linkedin, Award, Users, Calendar } from 'lucide-react'
 export default function BoardPage() {
   const boardMembers = [
     {
-      name: 'Priya Sharma',
+      name: 'Rtr.Pratik Nagare',
       position: 'President',
-      term: '2024-25',
-      bio: 'Software Engineer with 5 years of experience leading community development projects.',
-      email: 'president@rotaractnashikairport.org',
+      term: '2025-26',
+      bio: 'Mechanical engineer with a passion for community service and youth empowerment.',
+      email: 'pratiknagare@gmail.com',
       phone: '+91 98765 12345',
       linkedin: 'https://linkedin.com/in/priya-sharma',
       image: '/images/board/president.jpg',
-      achievements: ['District Excellence Award 2023', 'Community Leadership Certificate']
+      achievements: ['Community Leadership Certificate']
     },
     {
-      name: 'Rajesh Patil',
-      position: 'Vice President',
-      term: '2024-25',
-      bio: 'Marketing professional passionate about youth development and environmental initiatives.',
-      email: 'vp@rotaractnashikairport.org',
-      phone: '+91 98765 12346',
-      linkedin: 'https://linkedin.com/in/rajesh-patil',
+      name: 'Rtr.Vedant Salunke',
+      position: 'Secretary',
+      term: '2025-26',
+      bio: 'Working professional.',
+      email: 'vedantsalunke@gmail.com',
+      phone: '+91 9322238274',
+      linkedin: 'https://linkedin.com/in/vedant-salunke',
       image: '/images/board/vp.jpg',
       achievements: ['Outstanding Service Award 2023', 'Environmental Champion']
     },
     {
-      name: 'Sneha Deshmukh',
-      position: 'Secretary',
-      term: '2024-25',
+      name: 'PP.Rtr.Shubham Oza',
+      position: 'Internation Service Director & Club Trainer',
+      term: '2025-26',
       bio: 'HR Specialist focusing on community outreach and member engagement programs.',
-      email: 'secretary@rotaractnashikairport.org',
+      email: 'shubhamoza3030@gmail.com',
       phone: '+91 98765 12347',
       linkedin: 'https://linkedin.com/in/sneha-deshmukh',
       image: '/images/board/secretary.jpg',
       achievements: ['Best Secretary Award 2023', 'Community Engagement Excellence']
     },
     {
-      name: 'Amit Kumar',
+      name: 'Vaibhav Gujarathi',
       position: 'Treasurer',
-      term: '2024-25',
+      term: '2025-26',
       bio: 'Finance professional ensuring transparent financial management and project funding.',
-      email: 'treasurer@rotaractnashikairport.org',
+      email: 'vaibhavgujarathi@gmail.com',
       phone: '+91 98765 12348',
       linkedin: 'https://linkedin.com/in/amit-kumar',
       image: '/images/board/treasurer.jpg',
       achievements: ['Financial Excellence Award 2023', 'Transparency Leader']
     },
     {
-      name: 'Kavya Joshi',
+      name: 'IPP.Rtr.Sahil Pate',
       position: 'Sergeant-at-Arms',
-      term: '2024-25',
+      term: '2025-26',
       bio: 'Event management expert coordinating club meetings and special events.',
       email: 'saa@rotaractnashikairport.org',
       phone: '+91 98765 12349',
@@ -62,44 +62,41 @@ export default function BoardPage() {
       achievements: ['Event Excellence Award 2023', 'Team Coordination Champion']
     },
     {
-      name: 'Rohit Mehta',
-      position: 'Public Relations Chair',
-      term: '2024-25',
+      name: 'Rtr. Pranav Kshirsagar',
+      position: 'Club & Commmunity Service Director',
+      term: '2025-26',
       bio: 'Digital marketing specialist managing club communications and social media presence.',
       email: 'pr@rotaractnashikairport.org',
       phone: '+91 98765 12350',
       linkedin: 'https://linkedin.com/in/rohit-mehta',
       image: '/images/board/pr.jpg',
       achievements: ['Communication Excellence Award 2023', 'Digital Innovation Leader']
+    },
+    {
+      name: 'Rtr. Tanishq Tiwari',
+      position: 'Social Media & Creatives Director',
+      term: '2025-26',
+      bio: 'Event management expert coordinating club meetings and special events.',
+      email: 'saa@rotaractnashikairport.org',
+      phone: '+91 98765 12349',
+      linkedin: 'https://linkedin.com/in/kavya-joshi',
+      image: '/images/board/saa.jpg',
+      achievements: ['Event Excellence Award 2023', 'Team Coordination Champion']
+    },
+    {
+      name: 'Rtr. Sumanth Kathkamkar',
+      position: 'Sports Director',
+      term: '2025-26',
+      bio: 'Event management expert coordinating club meetings and special events.',
+      email: 'saa@rotaractnashikairport.org',
+      phone: '+91 98765 12349',
+      linkedin: 'https://linkedin.com/in/kavya-joshi',
+      image: '/images/board/saa.jpg',
+      achievements: ['Event Excellence Award 2023', 'Team Coordination Champion']
     }
   ]
 
-  const committees = [
-    {
-      name: 'Community Service',
-      chair: 'Anita Rao',
-      members: 12,
-      focus: 'Health camps, education support, rural development'
-    },
-    {
-      name: 'Environment',
-      chair: 'Vikram Singh',
-      members: 8,
-      focus: 'Tree plantation, clean-up drives, awareness campaigns'
-    },
-    {
-      name: 'Youth Development',
-      chair: 'Pooja Agarwal',
-      members: 10,
-      focus: 'Leadership training, skill development, mentorship'
-    },
-    {
-      name: 'Fellowship',
-      chair: 'Suresh Gupta',
-      members: 15,
-      focus: 'Social events, team building, member engagement'
-    }
-  ]
+  
 
   return (
     <div className="pt-20">
@@ -208,58 +205,7 @@ export default function BoardPage() {
         </div>
       </section>
 
-      {/* Committees Section */}
-      <section className="section-padding bg-secondary-50">
-        <div className="container-width">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-3xl md:text-4xl font-bold text-secondary-900 mb-4">
-              Our Committees
-            </h2>
-            <p className="text-lg text-secondary-600 max-w-2xl mx-auto">
-              Our work is organized through specialized committees, each focusing on different aspects of community service and club development.
-            </p>
-          </motion.div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {committees.map((committee, index) => (
-              <motion.div
-                key={committee.name}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                viewport={{ once: true }}
-                className="card"
-              >
-                <h3 className="text-xl font-bold text-secondary-900 mb-3">
-                  {committee.name} Committee
-                </h3>
-                
-                <div className="flex items-center mb-2 text-sm text-secondary-700">
-                  <Users className="w-4 h-4 text-primary-600 mr-2" />
-                  <span className="font-medium">Chair:</span>
-                  <span className="ml-1">{committee.chair}</span>
-                </div>
-                
-                <div className="flex items-center mb-4 text-sm text-secondary-700">
-                  <Calendar className="w-4 h-4 text-primary-600 mr-2" />
-                  <span className="font-medium">Members:</span>
-                  <span className="ml-1">{committee.members}</span>
-                </div>
-
-                <p className="text-secondary-700 text-sm leading-relaxed">
-                  <span className="font-medium">Focus Areas:</span> {committee.focus}
-                </p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
+   
 
       {/* Leadership Philosophy */}
       <section className="section-padding bg-white">
